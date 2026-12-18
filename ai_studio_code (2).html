@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAVA WEAR — Korean Premium Knitwear &amp; Cardigan Rajut</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff7f9;color:#422130;font-family:Arial,sans-serif}
+header{padding:14px 6%;display:flex;align-items:center;justify-content:space-between;background:#fffafc;position:sticky;top:0;z-index:5;border-bottom:1px solid #f0d5e0}
+
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-family:Georgia,serif;font-size:25px;font-weight:bold;letter-spacing:2px;color:#c24776}
+.brand-sub{font-size:9px;letter-spacing:4px;color:#875f70;text-align:center;margin-top:3px;font-weight:bold}
+
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:#422130;text-decoration:none;font-size:14px}
+nav a:hover{color:#c24776}
+button{cursor:pointer;border:0;font:inherit}
+input,textarea,select{font:inherit}
+
+.hero{padding:45px 6%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:radial-gradient(circle at top left,#ffeef4 0%,#fff7f9 65%)}
+.hero h1{font:clamp(40px,5.6vw,70px) Georgia,serif;line-height:1.06;margin:16px 0;color:#422130}
+.hero h1 em,h2 em{color:#c24776;font-weight:normal;font-style:italic}
+.hero p{color:#7d5667;line-height:1.8;max-width:450px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#b84b76;text-transform:uppercase;font-weight:bold}
+.hero-visual{position:relative}
+.hero-visual img{width:100%;height:390px;object-fit:cover;border-radius:10px;border:3px solid #f7d9e5;box-shadow:0 12px 30px #c2477618}
+.hero-badge{position:absolute;left:16px;bottom:16px;background:#fffafce6;backdrop-filter:blur(4px);border:1px solid #f0d5e0;padding:10px 14px;border-radius:8px;font-size:12px;color:#422130}
+.hero-badge strong{color:#c24776;display:block;font-family:Georgia,serif;font-size:14px}
+
+.btn{background:#c24776;color:white;padding:13px 20px;margin-top:12px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:bold}
+.btn:hover{background:#a63762}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-outline{background:#fff;color:#422130;border:1px solid #e6c2d1;padding:11px 16px;border-radius:6px}
+.btn-outline:hover{border-color:#c24776;color:#c24776}
+.btn-soft{background:#f9dce7;color:#422130;padding:11px 16px;border-radius:6px;font-weight:bold}
+.btn-soft:hover{background:#f4cadb}
+.btn-danger{background:#fde2e0;color:#9f2c21;padding:10px 14px;border-radius:6px}
+.btn-sm{padding:7px 12px;font-size:12px;margin-top:0}
+
+.section{padding:45px 6%}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:16px}
+h2{font:36px Georgia,serif;margin:10px 0 20px;color:#422130}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}
+.filters button{padding:9px 15px;border:1px solid #e8cad7;background:#fff;color:#5c3747;border-radius:30px}
+.filters button.active{background:#c24776;border-color:#c24776;color:white}
+.search{width:100%;max-width:340px;padding:12px;border:1px solid #e8cad7;background:white;border-radius:6px;color:#422130}
+.search:focus{outline:none;border-color:#c24776}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.product{min-width:0;position:relative}
+.photo{position:relative;background:#fcebf1;border-radius:8px;overflow:hidden;border:1px solid #f5dde7}
+.photo img{width:100%;height:270px;object-fit:cover;display:block;cursor:pointer;transition:transform .25s ease}
+.photo img:hover{transform:scale(1.03)}
+.heart{position:absolute;right:10px;top:10px;background:#fff;color:#c24776;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0001}
+.sold-overlay{position:absolute;inset:0;background:#fff7f9cc;display:flex;align-items:center;justify-content:center;font-weight:bold;letter-spacing:2px;font-size:13px;color:#a63762;pointer-events:none}
+.info{padding:12px 0}
+.info h3{font-size:14px;margin:5px 0 6px;color:#422130}
+.info p{font-size:12px;color:#875f70;margin:0 0 10px}
+.price{font-weight:bold;font-size:14px;color:#b83f6d}
+.old{color:#a88a97;text-decoration:line-through;font-size:12px;margin-left:6px}
+.add{display:block;width:100%;background:#f9dce7;color:#422130;padding:11px;margin-top:10px;border-radius:6px;font-weight:bold}
+.add:hover:not(:disabled){background:#c24776;color:#fff}
+.add:disabled{opacity:.5;cursor:not-allowed}
+
+.story{background:linear-gradient(135deg,#fcebf1 0%,#f9dce7 100%);padding:44px 6%;line-height:1.8;border-top:1px solid #f0d5e0;border-bottom:1px solid #f0d5e0}
+footer{text-align:center;padding:28px 6%;color:#875f70;font-size:12px;line-height:1.9;background:#fffafc}
+footer a{color:#b83f6d;text-decoration:underline;cursor:pointer}
+
+.overlay{display:none;position:fixed;inset:0;background:#2b111c88;z-index:10;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fffafc;width:100%;max-width:680px;max-height:92vh;overflow:auto;padding:24px;position:relative;border-radius:10px;border:1px solid #f0d5e0}
+.modal.wide{max-width:900px}
+.close{float:right;background:transparent;font-size:24px;line-height:1;padding:0 4px;color:#875f70}
+.modal-content{display:grid;grid-template-columns:1fr 1fr;gap:20px;clear:both}
+.modal-content img{width:100%;height:320px;object-fit:cover;border-radius:8px}
+.sizes{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}
+.sizes button{border:1px solid #e6c2d1;background:white;color:#422130;padding:9px 15px;border-radius:6px}
+.sizes button.selected{background:#c24776;border-color:#c24776;color:white}
+
+.cart-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f3dfe7}
+.cart-left{display:flex;gap:12px;align-items:center}
+.cart-left img{width:58px;height:70px;object-fit:cover;border-radius:6px}
+.qty{display:inline-flex;align-items:center;gap:8px;margin-top:8px}
+.qty button{border:1px solid #e6c2d1;background:white;color:#422130;width:26px;height:26px;border-radius:4px}
+.remove-btn{background:transparent;color:#c24776;font-size:12px;text-decoration:underline;margin-left:10px}
+
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 22px;clear:both}
+.step-item{padding:8px;border-bottom:3px solid #f0d5e0;font-size:12px;color:#9b7786}
+.step-item.active{border-color:#c24776;color:#c24776;font-weight:bold}
+.step-item.done{border-color:#e08cad;color:#b84b76}
+
+.checkout-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:22px;align-items:start}
+.box{background:white;border:1px solid #f0d5e0;padding:18px;border-radius:8px;margin-bottom:14px}
+.box h3{margin:0 0 14px;font-size:16px;font-family:Georgia,serif;color:#422130}
+
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;color:#6d4657;margin-bottom:5px;font-weight:bold}
+.field input,.field textarea,.field select{width:100%;padding:10px 12px;border:1px solid #e6c2d1;background:#fffdfd;border-radius:6px;font-size:14px;color:#422130}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:#c24776}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#c02e47;font-size:11px;margin-top:4px;display:block}
+
+.option-card{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #eed2de;padding:12px;border-radius:6px;margin-bottom:10px;cursor:pointer;background:#fff}
+.option-card.selected{border:2px solid #c24776;background:#fff4f8}
+.option-card small{display:block;color:#875f70;margin-top:3px;font-size:12px}
+.badge{display:inline-block;padding:3px 9px;font-size:11px;border-radius:20px;background:#fcebf1;color:#a63762;font-weight:bold}
+.badge.green{background:#dff3e4;color:#216e39}
+.badge.amber{background:#fff0d4;color:#8a5a00}
+.badge.red{background:#fde2e0;color:#9f2c21}
+
+.promo-row{display:flex;gap:8px}
+.promo-row input{flex:1;padding:10px;border:1px solid #e6c2d1;border-radius:6px;text-transform:uppercase;color:#422130}
+.promo-hints{font-size:11px;color:#875f70;margin-top:6px}
+.sum-line{display:flex;justify-content:space-between;font-size:13px;margin:8px 0;color:#6d4657}
+.sum-total{display:flex;justify-content:space-between;font-size:16px;font-weight:bold;border-top:1px solid #f0d5e0;padding-top:12px;margin-top:12px;color:#422130}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+.pay-hero{text-align:center;background:white;border:1px solid #f0d5e0;padding:20px;border-radius:8px;margin-bottom:16px}
+.timer{font-size:20px;font-weight:bold;color:#c02e47;letter-spacing:1px;margin:6px 0}
+.va-box{background:#fff4f8;border:1px dashed #df9db7;padding:14px;border-radius:6px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.va-num{font-size:20px;font-weight:bold;letter-spacing:1.5px;font-family:monospace;color:#422130}
+.qr-wrap{display:inline-block;background:white;padding:14px;border:1px solid #eed2de;border-radius:8px;margin:10px 0}
+.guide{text-align:left;font-size:13px;line-height:1.7;color:#6d4657;background:#fff7f9;padding:14px;border-radius:6px;margin-top:12px}
+.guide ol{margin:6px 0 0;padding-left:18px}
+
+.receipt{background:white;border:1px solid #f0d5e0;padding:24px;border-radius:8px}
+.receipt-head{text-align:center;border-bottom:1px dashed #e6c2d1;padding-bottom:16px;margin-bottom:16px}
+.check-icon{width:54px;height:54px;border-radius:50%;background:#dff3e4;color:#216e39;display:inline-flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:8px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;margin-bottom:16px}
+.meta-grid div{background:#fff7f9;padding:10px;border-radius:6px}
+.order-card{background:white;border:1px solid #f0d5e0;padding:14px;border-radius:8px;margin-bottom:12px}
+
+.admin-tabs{display:flex;gap:8px;border-bottom:1px solid #f0d5e0;padding-bottom:12px;margin-bottom:16px;flex-wrap:wrap;clear:both}
+.admin-tabs button{padding:8px 14px;border-radius:20px;background:#fcebf1;color:#422130;font-size:13px}
+.admin-tabs button.active{background:#c24776;color:white}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat-card{background:white;border:1px solid #f0d5e0;padding:12px;border-radius:8px}
+.stat-card small{color:#875f70;font-size:11px;display:block}
+.stat-card strong{font-size:18px;color:#c24776}
+.admin-prod-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:white;border:1px solid #f0d5e0;padding:12px;border-radius:8px;margin-bottom:10px;flex-wrap:wrap}
+.admin-prod-left{display:flex;gap:12px;align-items:center}
+.admin-prod-left img{width:56px;height:66px;object-fit:cover;border-radius:6px;background:#fcebf1}
+.size-checks{display:flex;gap:10px;flex-wrap:wrap}
+.size-checks label{display:inline-flex;align-items:center;gap:5px;font-size:13px;background:#fff7f9;border:1px solid #e6c2d1;padding:6px 10px;border-radius:6px;cursor:pointer}
+.size-checks input{width:auto;margin:0}
+.img-preview{width:100px;height:120px;object-fit:cover;border-radius:6px;border:1px solid #e6c2d1;background:#fcebf1;display:block;margin-top:8px}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#422130;color:white;padding:11px 18px;border-radius:30px;font-size:13px;z-index:30;display:none}
+
+@media(max-width:800px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .photo img{height:230px}
+  nav{gap:12px}
+  .hero-visual img{height:300px}
+  .checkout-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  header{padding:14px 4%;flex-wrap:wrap;gap:12px}
+  .brand-name{font-size:21px}
+  nav{order:3;width:100%;justify-content:space-between}
+  nav a{font-size:12px}
+  .hero{padding:28px 5%;grid-template-columns:1fr}
+  .hero-visual img{height:270px}
+  .section{padding:32px 5%}
+  .heading{display:block}
+  .search{max-width:none}
+  .photo img{height:200px}
+  .info h3{font-size:13px}
+  .modal-content{grid-template-columns:1fr}
+  .modal-content img{height:240px}
+  .row-2,.meta-grid{grid-template-columns:1fr}
+  .stepper{font-size:11px}
+  h2{font-size:28px}
+}
+
+@media print{
+  body *{visibility:hidden}
+  #checkout, #checkout *{visibility:visible}
+  #checkout{position:static;background:white;padding:0}
+  #checkout .modal{max-height:none;overflow:visible;border:0;box-shadow:none;padding:0}
+  .no-print{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="brand" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})">
+    <!-- Logo Emblem ZAVA WEAR (Pita + Benang Rajut + Hati) -->
+    <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="32" cy="34" r="24" fill="#fcebf1" stroke="#f0d5e0" stroke-width="2"/>
+      <!-- Pita di atas -->
+      <path d="M32 14C26 9 20 11 22 16C24 19 30 16 32 14Z" fill="#e87ca3" stroke="#c24776" stroke-width="1.6"/>
+      <path d="M32 14C38 9 44 11 42 16C40 19 34 16 32 14Z" fill="#e87ca3" stroke="#c24776" stroke-width="1.6"/>
+      <circle cx="32" cy="14" r="2.3" fill="#c24776"/>
+      <!-- Gulungan benang rajut -->
+      <circle cx="32" cy="37" r="11" fill="#c24776"/>
+      <path d="M23 32C28 35 36 33 41 30M22 37C28 40 36 39 42 36M25 43C30 45 36 44 40 42" stroke="#fff7f9" stroke-width="1.7" stroke-linecap="round"/>
+      <!-- Benang & hati kecil -->
+      <path d="M42 42C47 43 49 38 47 36C45 34 43 37 46 39" stroke="#c24776" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Sparkle -->
+      <path d="M16 25L17.2 28L20 29L17.2 30L16 33L14.8 30L12 29L14.8 28Z" fill="#c24776"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-name">ZAVA</span>
+      <span class="brand-sub">— WEAR —</span>
+    </div>
+  </a>
+
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#story">Our Story</a>
+    <a href="#" onclick="event.preventDefault();showOrders()">Pesanan (<span id="orderCount">0</span>)</a>
+    <a href="#" onclick="event.preventDefault();showCart()">Bag (<span id="count">0</span>)</a>
+    <span id="ownerNav"></span>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">KOREAN PREMIUM KNITWEAR · CARDIGAN RAJUT</div>
+    <h1>Soft knits.<br><em>Sweet</em> feelings.</h1>
+    <p>ZAVA WEAR menghadirkan cardigan rajut &amp; knitwear premium bergaya Korea yang lembut, manis, dan nyaman dipakai setiap hari.</p>
+    <button class="btn" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">Belanja sekarang ↗</button>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Koleksi ZAVA WEAR">
+    <div class="hero-badge">
+      <strong>ZAVA WEAR</strong>
+      Korean Premium Knitwear • Cardigan Rajut
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="eyebrow">CURATED WITH LOVE</div>
+  <div class="heading"><h2>Pieces to <em>love</em></h2><button class="btn" onclick="showCart()">🛍 Keranjang</button></div>
+  <input class="search" id="search" placeholder="Cari cardigan, knitwear, blouse..." oninput="render()">
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="products"></div>
+</section>
+
+<section class="story" id="story">
+  <div class="eyebrow">A NOTE FROM ZAVA WEAR</div>
+  <h2>Warm knits that feel like <em>coming home.</em></h2>
+  <p>Terinspirasi dari kelembutan gaya Korea, <strong>ZAVA WEAR</strong> mengkurasi cardigan rajut dan busana sehari-hari dengan warna pastel lembut, benang pilihan berkualitas, dan siluet manis yang mudah dipadupadankan.</p>
+</section>
+
+<footer id="footer"></footer>
+
+<!-- Modal Detail Produk -->
+<div class="overlay" id="detail"><div class="modal">
+  <button class="close" aria-label="Tutup" onclick="closeModal('detail')">×</button>
+  <div id="detailBody"></div>
+</div></div>
+
+<!-- Modal Keranjang -->
+<div class="overlay" id="cart"><div class="modal">
+  <button class="close" aria-label="Tutup" onclick="closeModal('cart')">×</button>
+  <h2>Shopping Bag</h2>
+  <div id="cartBody"></div>
+</div></div>
+
+<!-- Modal Checkout & Pembayaran -->
+<div class="overlay" id="checkout"><div class="modal wide">
+  <button class="close no-print" aria-label="Tutup" onclick="closeModal('checkout')">×</button>
+  <div id="checkoutBody"></div>
+</div></div>
+
+<!-- Modal Riwayat Pesanan -->
+<div class="overlay" id="orders"><div class="modal">
+  <button class="close" aria-label="Tutup" onclick="closeModal('orders')">×</button>
+  <h2>Riwayat Pesanan</h2>
+  <div id="ordersBody"></div>
+</div></div>
+
+<!-- Modal Login Pemilik -->
+<div class="overlay" id="adminAuth"><div class="modal" style="max-width:440px">
+  <button class="close" aria-label="Tutup" onclick="closeModal('adminAuth')">×</button>
+  <div id="adminAuthBody"></div>
+</div></div>
+
+<!-- Modal Dashboard Pemilik -->
+<div class="overlay" id="adminPanel"><div class="modal wide">
+  <button class="close" aria-label="Tutup" onclick="closeModal('adminPanel')">×</button>
+  <div id="adminPanelBody"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_ITEMS=[
+ {id:1,name:"Mina Soft Knit Cardigan",cat:"Knitwear",price:189000,old:229000,color:"Soft Pink",tag:"BEST SELLER",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1627225924765-552d49cf47ad?auto=format&fit=crop&w=700&q=80",desc:"Cardigan rajut premium ZAVA WEAR yang lembut, adem, dan manis dipadukan dengan inner kaos atau dress."},
+ {id:2,name:"Hana Ribbon Blouse",cat:"Blouse",price:159000,color:"Ivory",tag:"NEW",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1564257577-7a3d5e9c7f7b?auto=format&fit=crop&w=700&q=80",desc:"Blouse manis beraksen pita dengan bahan katun ringan yang nyaman dipakai seharian."},
+ {id:3,name:"Zava Daily Wide Pants",cat:"Bottoms",price:199000,color:"Blush Cream",sizes:["S","M","L","XL"],inStock:true,img:"https://images.unsplash.com/photo-1506629905607-d9a8a1a5f4f0?auto=format&fit=crop&w=700&q=80",desc:"Celana high-waist potongan lurus yang memberi siluet jenjang dan rapi."},
+ {id:4,name:"Yuna Weekend Dress",cat:"Dress",price:249000,old:289000,color:"Rose Pink",tag:"LIMITED",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",desc:"Midi dress feminin untuk kafe hopping, acara santai, atau liburan akhir pekan."},
+ {id:5,name:"Daisy Cropped Knit Outer",cat:"Outerwear",price:279000,color:"Cream",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1548624149-f4e6f3e6f9c4?auto=format&fit=crop&w=700&q=80",desc:"Outer cropped berstruktur ringan untuk tampilan sweet-casual ala Korea."},
+ {id:6,name:"Sora Pleated Midi Skirt",cat:"Bottoms",price:179000,color:"Dusty Rose",tag:"NEW",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=80",desc:"Rok lipit jatuh sempurna dengan pinggang elastis yang nyaman."},
+ {id:7,name:"Cloud Nine Knit Sweater",cat:"Knitwear",price:219000,color:"Baby Pink",sizes:["S","M","L"],inStock:true,img:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",desc:"Sweater rajut hangat bertekstur halus dalam warna pastel lembut khas ZAVA WEAR."},
+ {id:8,name:"Luna Everyday Shirt",cat:"Blouse",price:149000,old:169000,color:"White",tag:"SALE",sizes:["S","M","L","XL"],inStock:true,img:"https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80",desc:"Kemeja basic wajib punya yang mudah di-mix and match untuk kerja maupun santai."}
+];
+
+const DEFAULT_OWNER={
+ email:"owner@zavawear.id",
+ pass:"zavawear123",
+ wa:"08811770613"
+};
+
+const couriers=[
+ {id:"jne_reg",name:"JNE Reguler",eta:"Estimasi 2–3 hari kerja",cost:18000,freeEligible:true},
+ {id:"jnt_exp",name:"J&T Express",eta:"Estimasi 2–3 hari kerja",cost:17000,freeEligible:true},
+ {id:"sicepat",name:"SiCepat BEST",eta:"Estimasi 1–2 hari kerja",cost:24000,freeEligible:false},
+ {id:"gosend",name:"GoSend / Grab Same Day",eta:"Tiba hari ini (Jabodetabek)",cost:30000,freeEligible:false}
+];
+
+const promos={
+ "ZAVA10":{label:"Diskon 10% (maks Rp50.000)",min:0,calc:(sub)=>Math.min(Math.round(sub*0.1),50000)},
+ "WELCOME20":{label:"Potongan Rp20.000 (min. belanja Rp150.000)",min:150000,calc:()=>20000},
+ "GRATISONGKIR":{label:"Potongan ongkir hingga Rp20.000",min:100000,calc:(_,ship)=>Math.min(ship,20000)}
+};
+
+const vaBanks={
+ bca:{name:"BCA Virtual Account",prefix:"3901"},
+ mandiri:{name:"Mandiri Virtual Account",prefix:"8950"},
+ bni:{name:"BNI Virtual Account",prefix:"8808"},
+ bri:{name:"BRI Virtual Account",prefix:"7721"}
+};
+
+const ewallets={gopay:"GoPay",ovo:"OVO",dana:"DANA",shopeepay:"ShopeePay"};
+const ALL_SIZES=["XS","S","M","L","XL","All Size"];
+
+const money=n=>"Rp"+Math.max(0,Math.round(n)).toLocaleString("id-ID");
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):d}catch{return d}};
+const save=(k,v)=>{
+ try{localStorage.setItem(k,JSON.stringify(v));return true;}
+ catch(e){notify("Penyimpanan penuh! Coba gunakan gambar dengan ukuran lebih kecil atau URL gambar.");return false;}
+};
+const toWaIntl=num=>{
+ const d=String(num||"").replace(/\D/g,"");
+ if(d.startsWith("0"))return "62"+d.slice(1);
+ if(d.startsWith("62"))return d;
+ return "62"+d;
+};
+
+let items=load("zavawear_items",DEFAULT_ITEMS);
+let ownerCfg=load("zavawear_owner_cfg",DEFAULT_OWNER);
+let isOwner=load("zavawear_owner_logged",false);
+let category="All";
+let cartItems=load("zavawear_cart",[]);
+let wishlist=load("zavawear_wish",[]);
+let orders=load("zavawear_orders",[]);
+let chosenSize="M";
+let activeItem=null;
+let payTimer=null;
+
+let ck={
+ step:1,
+ form:load("zavawear_addr",{name:"",phone:"",email:"",province:"",city:"",district:"",postal:"",address:"",note:""}),
+ courierId:"jne_reg",
+ promoCode:"",
+ payMethod:"qris",
+ vaBank:"bca",
+ ewalletType:"gopay",
+ ewalletPhone:"",
+ errors:{},
+ activeOrderId:null
+};
+
+let adm={
+ tab:"products",
+ editingId:null,
+ form:null,
+ loginErr:""
+};
+
+function notify(msg){
+ const t=document.getElementById("toast");
+ t.textContent=msg;t.style.display="block";
+ clearTimeout(notify._t);
+ notify._t=setTimeout(()=>t.style.display="none",2600);
+}
+
+/* ---------- Katalog & Keranjang ---------- */
+function getCats(){
+ return ["All",...new Set(items.map(p=>p.cat).filter(Boolean))];
+}
+function renderFilters(){
+ const cats=getCats();
+ if(!cats.includes(category))category="All";
+ document.getElementById("filters").innerHTML=cats.map(c=>`<button class="${category===c?'active':''}" onclick="setCategory('${esc(c)}')">${c==="All"?"Semua":esc(c)}</button>`).join("");
+}
+function setCategory(c){category=c;renderFilters();render()}
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=items.filter(p=>(category==="All"||p.cat===category)&&(p.name+" "+p.cat+" "+p.color).toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.map(p=>{
+  const avail=p.inStock!==false;
+  return `
+  <article class="product"><div class="photo">
+   <img src="${esc(p.img)}" alt="${esc(p.name)}" onclick="showDetail(${p.id})">
+   ${p.tag?`<small style="position:absolute;left:8px;top:8px;background:#fff;color:#c24776;font-weight:bold;padding:5px 8px;border-radius:4px;font-size:10px">${esc(p.tag)}</small>`:""}
+   ${!avail?`<div class="sold-overlay">STOK HABIS</div>`:""}
+   <button class="heart" aria-label="Wishlist" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button></div>
+   <div class="info"><h3>${esc(p.name)}</h3><p>${esc(p.color)} · ${esc(p.cat)}</p>
+   <span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}
+   <button class="add" ${avail?"":"disabled"} onclick="quickAdd(${p.id})">${avail?"+ Tambah ke bag":"Stok Habis"}</button></div></article>`;
+ }).join("")||"<p>Produk tidak ditemukan.</p>";
+}
+function toggleWish(id){
+ wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
+ save("zavawear_wish",wishlist);
+ render();
+}
+function quickAdd(id){
+ const p=items.find(x=>x.id===id);
+ if(!p||p.inStock===false)return;
+ const s=p.sizes.includes("M")?"M":(p.sizes[0]||"All Size");
+ addToCart(p,s);
+ notify(`${p.name} (${s}) ditambahkan ke keranjang`);
+ showCart();
+}
+function addToCart(p,size){
+ const found=cartItems.find(x=>x.id===p.id&&x.size===size);
+ if(found)found.qty++;else cartItems.push({id:p.id,name:p.name,price:p.price,img:p.img,size,qty:1});
+ save("zavawear_cart",cartItems);
+ updateCounts();
+}
+function updateCounts(){
+ document.getElementById("count").textContent=cartItems.reduce((n,x)=>n+x.qty,0);
+ document.getElementById("orderCount").textContent=orders.length;
+ renderOwnerChrome();
+}
+function renderOwnerChrome(){
+ document.getElementById("ownerNav").innerHTML=isOwner
+  ?`<button class="btn-soft btn-sm" onclick="openAdminPanel()">⚙ Kelola Toko</button>`:"";
+ document.getElementById("footer").innerHTML=`
+  © 2026 <strong>ZAVA WEAR</strong> · Korean Premium Knitwear &amp; Cardigan Rajut · Indonesia<br>
+  WhatsApp Toko: <a href="https://wa.me/${toWaIntl(ownerCfg.wa)}" target="_blank">${esc(ownerCfg.wa)}</a> ·
+  ${isOwner
+   ?`<a onclick="openAdminPanel()">Dashboard Pemilik</a> · <a onclick="logoutOwner()">Logout Pemilik</a>`
+   :`<a onclick="openAdminLogin()">Login Pemilik</a>`}`;
+}
+
+function showDetail(id,resetSize=true){
+ activeItem=items.find(x=>x.id===id);
+ if(!activeItem)return;
+ const avail=activeItem.inStock!==false;
+ if(resetSize)chosenSize=activeItem.sizes.includes("M")?"M":(activeItem.sizes[0]||"All Size");
+ document.getElementById("detailBody").innerHTML=`<div class="modal-content">
+ <img src="${esc(activeItem.img)}" alt="${esc(activeItem.name)}"><div>
+ <div class="eyebrow">${esc(activeItem.cat)} · ${esc(activeItem.color)}</div><h2>${esc(activeItem.name)}</h2>
+ <strong style="color:#c24776;font-size:18px">${money(activeItem.price)}</strong>${activeItem.old?`<span class="old">${money(activeItem.old)}</span>`:""}
+ ${!avail?`<div style="margin-top:8px"><span class="badge red">Stok Habis</span></div>`:""}
+ <p style="color:#6d4657;line-height:1.6;font-size:14px">${esc(activeItem.desc||"Knitwear & fashion pilihan gaya Korea dari ZAVA WEAR.")}</p>
+ <p style="margin-bottom:6px;font-size:13px"><strong>Pilih ukuran:</strong></p>
+ <div class="sizes">${activeItem.sizes.map(s=>`<button class="${s===chosenSize?'selected':''}" onclick="chooseSize('${esc(s)}')">${esc(s)}</button>`).join("")}</div>
+ <button class="btn" ${avail?"":"disabled"} onclick="addSelected()">${avail?"Tambah ke keranjang":"Stok Habis"}</button></div></div>`;
+ document.getElementById("detail").style.display="flex";
+}
+function chooseSize(s){chosenSize=s;showDetail(activeItem.id,false)}
+function addSelected(){
+ if(!activeItem||activeItem.inStock===false)return;
+ addToCart(activeItem,chosenSize);closeModal("detail");showCart();
+}
+
+function showCart(){
+ const el=document.getElementById("cartBody");
+ if(!cartItems.length){
+  el.innerHTML="<p>Keranjang kamu masih kosong ♡</p><button class='btn' onclick=\"closeModal('cart')\">Mulai belanja</button>";
+ }else{
+  const sub=cartItems.reduce((n,x)=>n+x.price*x.qty,0);
+  const freeLeft=Math.max(0,300000-sub);
+  el.innerHTML=`
+  <div style="background:#fcebf1;padding:10px 12px;border-radius:6px;font-size:12px;margin-bottom:10px;color:#422130">
+   ${freeLeft===0?"✓ Kamu mendapatkan <strong>Gratis Ongkir</strong> (JNE/J&T Reguler)!":`Belanja <strong>${money(freeLeft)}</strong> lagi untuk Gratis Ongkir Reguler.`}
+  </div>
+  ${cartItems.map((x,idx)=>`
+  <div class="cart-line">
+   <div class="cart-left">
+    <img src="${esc(x.img)}" alt="${esc(x.name)}">
+    <div>
+     <strong>${esc(x.name)}</strong><br>
+     <small>Ukuran ${esc(x.size)} · ${money(x.price)}</small>
+     <div class="qty">
+      <button onclick="changeQty(${idx},-1)">−</button>
+      <span>${x.qty}</span>
+      <button onclick="changeQty(${idx},1)">+</button>
+      <button class="remove-btn" onclick="removeItem(${idx})">Hapus</button>
+     </div>
+    </div>
+   </div>
+   <strong>${money(x.price*x.qty)}</strong>
+  </div>`).join("")}
+  <div class="sum-total"><span>Subtotal</span><span>${money(sub)}</span></div>
+  <div class="actions">
+   <button class="btn-outline" onclick="closeModal('cart')">Lanjut Belanja</button>
+   <button class="btn" style="margin-top:0" onclick="startCheckout()">Lanjut Checkout →</button>
+  </div>`;
+ }
+ document.getElementById("cart").style.display="flex";
+}
+function changeQty(idx,delta){
+ if(cartItems[idx])cartItems[idx].qty+=delta;
+ cartItems=cartItems.filter(x=>x.qty>0);
+ save("zavawear_cart",cartItems);updateCounts();showCart();
+}
+function removeItem(idx){
+ cartItems.splice(idx,1);
+ save("zavawear_cart",cartItems);updateCounts();showCart();
+}
+
+/* ---------- Perhitungan & Alur Checkout ---------- */
+function calcTotals(){
+ const subtotal=cartItems.reduce((n,x)=>n+x.price*x.qty,0);
+ const courier=couriers.find(c=>c.id===ck.courierId)||couriers[0];
+ const autoFreeShip=subtotal>=300000&&courier.freeEligible;
+ const shippingCost=autoFreeShip?0:courier.cost;
+ let discount=0,promoLabel="";
+ if(ck.promoCode&&promos[ck.promoCode]){
+  const p=promos[ck.promoCode];
+  if(subtotal>=p.min){discount=p.calc(subtotal,shippingCost);promoLabel=p.label;}
+ }
+ const serviceFee=2000;
+ const codFee=ck.payMethod==="cod"?5000:0;
+ const total=Math.max(0,subtotal+shippingCost+serviceFee+codFee-discount);
+ return {subtotal,courier,autoFreeShip,shippingCost,discount,promoLabel,serviceFee,codFee,total};
+}
+
+function startCheckout(){
+ if(!cartItems.length)return;
+ closeModal("cart");
+ ck.step=1;ck.errors={};ck.activeOrderId=null;
+ if(!ck.ewalletPhone&&ck.form.phone)ck.ewalletPhone=ck.form.phone;
+ renderCheckout();
+ document.getElementById("checkout").style.display="flex";
+}
+function updateField(k,val){
+ ck.form[k]=val;save("zavawear_addr",ck.form);
+ if(ck.errors[k])delete ck.errors[k];
+}
+function validateStep1(){
+ const f=ck.form, e={};
+ if(!f.name.trim()||f.name.trim().length<3)e.name="Nama lengkap minimal 3 karakter.";
+ const phoneClean=f.phone.replace(/\D/g,"");
+ if(!/^08\d{8,12}$/.test(phoneClean)&&!/^628\d{8,12}$/.test(phoneClean))e.phone="Masukkan nomor WhatsApp valid (contoh: 081234567890).";
+ if(f.email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()))e.email="Format email tidak valid.";
+ if(!f.province.trim())e.province="Provinsi wajib diisi.";
+ if(!f.city.trim())e.city="Kota/Kabupaten wajib diisi.";
+ if(!f.district.trim())e.district="Kecamatan wajib diisi.";
+ if(!/^\d{5}$/.test(f.postal.trim()))e.postal="Kode pos harus 5 digit angka.";
+ if(!f.address.trim()||f.address.trim().length<10)e.address="Masukkan alamat lengkap (jalan, nomor rumah, patokan).";
+ ck.errors=e;
+ return Object.keys(e).length===0;
+}
+function goStep(target){
+ if(target>ck.step&&ck.step===1&&!validateStep1()){renderCheckout();return;}
+ ck.step=target;renderCheckout();
+}
+function applyPromo(){
+ const code=(document.getElementById("promoInput").value||"").trim().toUpperCase();
+ if(!code)return;
+ const sub=cartItems.reduce((n,x)=>n+x.price*x.qty,0);
+ if(!promos[code]){notify("Kode promo tidak ditemukan.");return;}
+ if(sub<promos[code].min){notify(`Minimal belanja ${money(promos[code].min)} untuk kode ${code}.`);return;}
+ ck.promoCode=code;notify(`Promo ${code} berhasil diterapkan!`);renderCheckout();
+}
+function removePromo(){ck.promoCode="";renderCheckout();}
+
+function renderSummaryBox(){
+ const t=calcTotals();
+ return `
+ <div class="box">
+  <h3>Ringkasan Pesanan (${cartItems.reduce((n,x)=>n+x.qty,0)} barang)</h3>
+  ${cartItems.map(x=>`<div class="sum-line"><span>${esc(x.name)} (${esc(x.size)}) × ${x.qty}</span><span>${money(x.price*x.qty)}</span></div>`).join("")}
+  <hr style="border:0;border-top:1px solid #f0d5e0;margin:10px 0">
+  <div class="sum-line"><span>Subtotal Produk</span><span>${money(t.subtotal)}</span></div>
+  <div class="sum-line"><span>Ongkos Kirim (${esc(t.courier.name)})</span><span>${t.autoFreeShip?'<span class="badge green">GRATIS</span>':money(t.shippingCost)}</span></div>
+  <div class="sum-line"><span>Biaya Layanan</span><span>${money(t.serviceFee)}</span></div>
+  ${t.codFee?`<div class="sum-line"><span>Biaya Penanganan COD</span><span>${money(t.codFee)}</span></div>`:""}
+  ${t.discount?`<div class="sum-line" style="color:#216e39"><span>Diskon (${esc(ck.promoCode)})</span><span>−${money(t.discount)}</span></div>`:""}
+  <div class="sum-total"><span>Total Bayar</span><span style="color:#c24776">${money(t.total)}</span></div>
+ </div>`;
+}
+
+function renderCheckout(){
+ clearInterval(payTimer);
+ const body=document.getElementById("checkoutBody");
+ const stepper=ck.step<=3?`
+ <h2 style="margin-top:0">Checkout</h2>
+ <div class="stepper">
+  <div class="step-item ${ck.step===1?'active':ck.step>1?'done':''}">1. Alamat</div>
+  <div class="step-item ${ck.step===2?'active':ck.step>2?'done':''}">2. Pengiriman</div>
+  <div class="step-item ${ck.step===3?'active':''}">3. Pembayaran</div>
+  <div class="step-item">4. Selesai</div>
+ </div>`:"";
+
+ if(ck.step===1){
+  const f=ck.form, e=ck.errors;
+  body.innerHTML=`${stepper}
+  <div class="checkout-grid">
+   <div class="box">
+    <h3>Alamat Pengiriman</h3>
+    <div class="row-2">
+     <div class="field"><label>Nama Lengkap *</label><input value="${esc(f.name)}" oninput="updateField('name',this.value)" placeholder="Contoh: Nadia Putri">${e.name?`<span class="err">${e.name}</span>`:""}</div>
+     <div class="field"><label>No. WhatsApp *</label><input value="${esc(f.phone)}" oninput="updateField('phone',this.value)" placeholder="081234567890">${e.phone?`<span class="err">${e.phone}</span>`:""}</div>
+    </div>
+    <div class="field"><label>Email (untuk salinan invoice)</label><input type="email" value="${esc(f.email)}" oninput="updateField('email',this.value)" placeholder="nadia@email.com">${e.email?`<span class="err">${e.email}</span>`:""}</div>
+    <div class="row-2">
+     <div class="field"><label>Provinsi *</label><input value="${esc(f.province)}" oninput="updateField('province',this.value)" placeholder="DKI Jakarta">${e.province?`<span class="err">${e.province}</span>`:""}</div>
+     <div class="field"><label>Kota / Kabupaten *</label><input value="${esc(f.city)}" oninput="updateField('city',this.value)" placeholder="Jakarta Selatan">${e.city?`<span class="err">${e.city}</span>`:""}</div>
+    </div>
+    <div class="row-2">
+     <div class="field"><label>Kecamatan *</label><input value="${esc(f.district)}" oninput="updateField('district',this.value)" placeholder="Kebayoran Baru">${e.district?`<span class="err">${e.district}</span>`:""}</div>
+     <div class="field"><label>Kode Pos *</label><input maxlength="5" value="${esc(f.postal)}" oninput="updateField('postal',this.value)" placeholder="12120">${e.postal?`<span class="err">${e.postal}</span>`:""}</div>
+    </div>
+    <div class="field"><label>Alamat Lengkap *</label><textarea rows="3" oninput="updateField('address',this.value)" placeholder="Nama jalan, nomor rumah, RT/RW, patokan">${esc(f.address)}</textarea>${e.address?`<span class="err">${e.address}</span>`:""}</div>
+    <div class="field"><label>Catatan (opsional)</label><input value="${esc(f.note)}" oninput="updateField('note',this.value)" placeholder="Misal: Tolong bungkus kado / titip satpam"></div>
+    <div class="actions">
+     <button class="btn-outline" onclick="closeModal('checkout');showCart()">← Kembali ke Bag</button>
+     <button class="btn" style="margin-top:0" onclick="goStep(2)">Pilih Pengiriman →</button>
+    </div>
+   </div>
+   ${renderSummaryBox()}
+  </div>`;
+  return;
+ }
+
+ if(ck.step===2){
+  const sub=cartItems.reduce((n,x)=>n+x.price*x.qty,0);
+  body.innerHTML=`${stepper}
+  <div class="checkout-grid">
+   <div>
+    <div class="box">
+     <h3>Pilih Kurir Pengiriman</h3>
+     ${couriers.map(c=>{
+      const free=sub>=300000&&c.freeEligible;
+      return `<div class="option-card ${ck.courierId===c.id?'selected':''}" onclick="ck.courierId='${c.id}';renderCheckout()">
+       <div><strong>${esc(c.name)}</strong><small>${esc(c.eta)}</small></div>
+       <div>${free?`<span class="badge green">GRATIS</span> <small style="text-decoration:line-through;display:inline">${money(c.cost)}</small>`:`<strong>${money(c.cost)}</strong>`}</div>
+      </div>`;
+     }).join("")}
+    </div>
+    <div class="box">
+     <h3>Kode Promo / Voucher</h3>
+     ${ck.promoCode?`<div style="display:flex;justify-content:space-between;align-items:center;background:#dff3e4;padding:10px 12px;border-radius:6px">
+      <span>✓ Kode <strong>${esc(ck.promoCode)}</strong> aktif</span>
+      <button class="btn-outline btn-sm" onclick="removePromo()">Hapus</button>
+     </div>`:`
+     <div class="promo-row"><input id="promoInput" placeholder="Masukkan kode promo"><button class="btn-soft" onclick="applyPromo()">Pakai</button></div>
+     <div class="promo-hints">Coba kode: <strong>ZAVA10</strong> · <strong>WELCOME20</strong> · <strong>GRATISONGKIR</strong></div>`}
+    </div>
+    <div class="actions">
+     <button class="btn-outline" onclick="goStep(1)">← Ubah Alamat</button>
+     <button class="btn" style="margin-top:0" onclick="goStep(3)">Pilih Pembayaran →</button>
+    </div>
+   </div>
+   ${renderSummaryBox()}
+  </div>`;
+  return;
+ }
+
+ if(ck.step===3){
+  const t=calcTotals();
+  body.innerHTML=`${stepper}
+  <div class="checkout-grid">
+   <div>
+    <div class="box">
+     <h3>Metode Pembayaran</h3>
+     <div class="option-card ${ck.payMethod==='qris'?'selected':''}" onclick="ck.payMethod='qris';renderCheckout()">
+      <div><strong>QRIS (Instan)</strong><small>Scan dengan GoPay, OVO, DANA, ShopeePay, BCA, Mandiri, dll.</small></div>
+      <span class="badge green">Otomatis</span>
+     </div>
+     <div class="option-card ${ck.payMethod==='va'?'selected':''}" onclick="ck.payMethod='va';renderCheckout()">
+      <div><strong>Transfer Virtual Account</strong><small>BCA, Mandiri, BNI, BRI</small></div>
+      <span class="badge">VA Bank</span>
+     </div>
+     ${ck.payMethod==='va'?`
+     <div style="padding:10px 12px;background:#fff7f9;border:1px solid #f0d5e0;border-radius:6px;margin:-4px 0 12px">
+      <div class="field" style="margin:0"><label>Pilih Bank Virtual Account</label>
+       <select onchange="ck.vaBank=this.value">
+        ${Object.entries(vaBanks).map(([k,v])=>`<option value="${k}" ${ck.vaBank===k?'selected':''}>${v.name}</option>`).join("")}
+       </select>
+      </div>
+     </div>`:""}
+     <div class="option-card ${ck.payMethod==='ewallet'?'selected':''}" onclick="ck.payMethod='ewallet';renderCheckout()">
+      <div><strong>E-Wallet Instan</strong><small>GoPay, OVO, DANA, ShopeePay</small></div>
+      <span class="badge">Instan</span>
+     </div>
+     ${ck.payMethod==='ewallet'?`
+     <div style="padding:10px 12px;background:#fff7f9;border:1px solid #f0d5e0;border-radius:6px;margin:-4px 0 12px">
+      <div class="row-2">
+       <div class="field" style="margin:0"><label>Aplikasi E-Wallet</label>
+        <select onchange="ck.ewalletType=this.value">
+         ${Object.entries(ewallets).map(([k,v])=>`<option value="${k}" ${ck.ewalletType===k?'selected':''}>${v}</option>`).join("")}
+        </select>
+       </div>
+       <div class="field" style="margin:0"><label>No. HP Terdaftar *</label>
+        <input value="${esc(ck.ewalletPhone)}" oninput="ck.ewalletPhone=this.value" placeholder="081234567890">
+       </div>
+      </div>
+     </div>`:""}
+     <div class="option-card ${ck.payMethod==='cod'?'selected':''}" onclick="ck.payMethod='cod';renderCheckout()">
+      <div><strong>COD — Bayar di Tempat</strong><small>Bayar tunai ke kurir saat paket sampai (+Rp5.000)</small></div>
+      <span class="badge amber">+Rp5.000</span>
+     </div>
+    </div>
+    <div class="actions">
+     <button class="btn-outline" onclick="goStep(2)">← Ubah Pengiriman</button>
+     <button class="btn" style="margin-top:0" onclick="placeOrder()">
+      ${ck.payMethod==='cod'?'Buat Pesanan COD':'Bayar Sekarang'} · ${money(t.total)}
+     </button>
+    </div>
+   </div>
+   ${renderSummaryBox()}
+  </div>`;
+  return;
+ }
+
+ if(ck.step===4){
+  const order=orders.find(o=>o.id===ck.activeOrderId);
+  if(!order){ck.step=1;renderCheckout();return;}
+  renderPaymentStep(order,body);
+  return;
+ }
+
+ if(ck.step===5){
+  const order=orders.find(o=>o.id===ck.activeOrderId);
+  if(!order){closeModal("checkout");return;}
+  renderReceiptStep(order,body);
+ }
+}
+
+function placeOrder(){
+ if(ck.payMethod==="ewallet"){
+  const p=ck.ewalletPhone.replace(/\D/g,"");
+  if(!/^08\d{8,12}$/.test(p)){notify("Masukkan nomor HP E-Wallet yang valid (08...).");return;}
+ }
+ const t=calcTotals();
+ const now=new Date();
+ const rand=Math.floor(1000+Math.random()*9000);
+ const dateStr=now.toISOString().slice(0,10).replace(/-/g,"");
+ const id=`INV/${dateStr}/ZW-${rand}`;
+
+ let payDetail={}, expiresAt=null, status="MENUNGGU PEMBAYARAN";
+ if(ck.payMethod==="qris"){
+  expiresAt=Date.now()+15*60*1000;
+  payDetail={label:"QRIS",nmid:"ID1026001234567"};
+ }else if(ck.payMethod==="va"){
+  expiresAt=Date.now()+24*60*60*1000;
+  const bank=vaBanks[ck.vaBank];
+  const phoneDigits=ck.form.phone.replace(/\D/g,"").slice(-10).padStart(10,"0");
+  payDetail={label:bank.name,vaNumber:bank.prefix+phoneDigits};
+ }else if(ck.payMethod==="ewallet"){
+  expiresAt=Date.now()+15*60*1000;
+  payDetail={label:ewallets[ck.ewalletType],phone:ck.ewalletPhone};
+ }else if(ck.payMethod==="cod"){
+  status="DIPROSES (COD)";
+  payDetail={label:"Bayar di Tempat (COD)"};
+ }
+
+ const order={
+  id,createdAt:now.toISOString(),paidAt:null,expiresAt,status,
+  resi:"ZW"+dateStr.slice(2)+rand+"ID",
+  items:cartItems.map(x=>({...x})),
+  shipping:{...ck.form,courier:t.courier.name,eta:t.courier.eta},
+  amounts:{subtotal:t.subtotal,shippingCost:t.shippingCost,discount:t.discount,promoCode:ck.promoCode,serviceFee:t.serviceFee,codFee:t.codFee,total:t.total},
+  payMethod:ck.payMethod,payDetail
+ };
+
+ orders.unshift(order);
+ save("zavawear_orders",orders);
+ cartItems=[];save("zavawear_cart",cartItems);
+ ck.promoCode="";ck.activeOrderId=order.id;
+ updateCounts();
+
+ ck.step=ck.payMethod==="cod"?5:4;
+ renderCheckout();
+}
+
+function makeQrSvg(seed){
+ const size=21,cell=8,pad=8;
+ let h=2166136261;
+ for(let i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619);}
+ const isFinder=(r,c)=>{
+  const inBox=(rr,cc)=>r>=rr&&r<rr+7&&c>=cc&&c<cc+7;
+  const ring=(rr,cc)=>r===rr||r===rr+6||c===cc||c===cc+6||(r>=rr+2&&r<=rr+4&&c>=cc+2&&c<=cc+4);
+  if(inBox(0,0))return ring(0,0)?1:0;
+  if(inBox(0,size-7))return ring(0,size-7)?1:0;
+  if(inBox(size-7,0))return ring(size-7,0)?1:0;
+  return null;
+ };
+ let rects="";
+ for(let r=0;r<size;r++){
+  for(let c=0;c<size;c++){
+   const f=isFinder(r,c);
+   let on=false;
+   if(f!==null)on=f===1;
+   else{h^=(r*31+c*17);h=Math.imul(h,16777619);on=(Math.abs(h)%10)<5;}
+   if(on)rects+=`<rect x="${pad+c*cell}" y="${pad+r*cell}" width="${cell}" height="${cell}" fill="#422130"/>`;
+  }
+ }
+ const total=size*cell+pad*2;
+ return `<svg width="${total}" height="${total}" viewBox="0 0 ${total} ${total}" xmlns="http://www.w3.org/2000/svg"><rect width="${total}" height="${total}" fill="#ffffff"/>${rects}</svg>`;
+}
+
+function renderPaymentStep(order,body){
+ let methodHtml="";
+ if(order.payMethod==="qris"){
+  methodHtml=`
+   <div><span class="badge">QRIS · Semua E-Wallet & Mobile Banking</span></div>
+   <div class="qr-wrap">${makeQrSvg(order.id)}</div>
+   <div style="font-size:12px;color:#6d4657">NMID: <strong>${order.payDetail.nmid}</strong> · ZAVA WEAR Indonesia</div>
+   <div class="guide"><strong>Cara Bayar QRIS:</strong>
+    <ol>
+     <li>Buka aplikasi pembayaran (GoPay, OVO, DANA, ShopeePay, BCA Mobile, Livin', dll).</li>
+     <li>Pilih <strong>Scan / Bayar QRIS</strong> lalu arahkan ke kode QR di atas.</li>
+     <li>Periksa nominal <strong>${money(order.amounts.total)}</strong> dan selesaikan pembayaran.</li>
+    </ol>
+   </div>`;
+ }else if(order.payMethod==="va"){
+  methodHtml=`
+   <div><span class="badge">${esc(order.payDetail.label)}</span></div>
+   <div class="va-box">
+    <div><small style="color:#6d4657">Nomor Virtual Account</small><div class="va-num">${esc(order.payDetail.vaNumber)}</div></div>
+    <button class="btn-soft btn-sm" onclick="copyText('${order.payDetail.vaNumber}',this)">Salin VA</button>
+   </div>
+   <div class="guide"><strong>Cara Bayar Virtual Account:</strong>
+    <ol>
+     <li>Buka Mobile Banking / ATM bank terkait.</li>
+     <li>Pilih <strong>Transfer &gt; Virtual Account</strong>.</li>
+     <li>Masukkan nomor VA <strong>${esc(order.payDetail.vaNumber)}</strong>.</li>
+     <li>Pastikan nominal <strong>${money(order.amounts.total)}</strong> sesuai lalu konfirmasi.</li>
+    </ol>
+   </div>`;
+ }else if(order.payMethod==="ewallet"){
+  methodHtml=`
+   <div><span class="badge">${esc(order.payDetail.label)}</span></div>
+   <p style="margin:12px 0 6px">Permintaan pembayaran dikirim ke <strong>${esc(order.payDetail.label)}</strong> nomor <strong>${esc(order.payDetail.phone)}</strong>.</p>
+   <div class="guide"><strong>Langkah Konfirmasi:</strong>
+    <ol>
+     <li>Buka notifikasi aplikasi <strong>${esc(order.payDetail.label)}</strong> di ponsel kamu.</li>
+     <li>Periksa tagihan <strong>${money(order.amounts.total)}</strong> atas nama ZAVA WEAR.</li>
+     <li>Masukkan PIN untuk menyelesaikan pembayaran.</li>
+    </ol>
+   </div>`;
+ }
+
+ body.innerHTML=`
+ <div class="pay-hero">
+  <div class="eyebrow">MENUNGGU PEMBAYARAN</div>
+  <h2 style="margin:8px 0 6px;font-size:28px;color:#c24776">${money(order.amounts.total)}</h2>
+  <div style="font-size:13px;color:#6d4657">Invoice: <strong>${esc(order.id)}</strong> <button class="btn-outline btn-sm" style="margin-left:6px" onclick="copyText('${order.amounts.total}',this)">Salin Nominal</button></div>
+  <div style="margin-top:12px;font-size:12px;color:#6d4657">Selesaikan pembayaran dalam:</div>
+  <div class="timer" id="payCountdown">--:--:--</div>
+  ${methodHtml}
+  <div style="background:#fff4f8;padding:10px 12px;border-radius:6px;font-size:12px;color:#6d4657;margin-top:14px">
+   Mode Demo: Klik tombol di bawah untuk simulasi pembayaran sukses, atau konfirmasi langsung ke WhatsApp toko (${esc(ownerCfg.wa)}).
+  </div>
+  <div class="actions" style="justify-content:center;margin-top:16px">
+   <button class="btn-outline" onclick="cancelOrder('${order.id}')">Batalkan Pesanan</button>
+   <button class="btn-soft" onclick="sendWhatsApp('${order.id}')">💬 Konfirmasi ke WA Toko</button>
+   <button class="btn" id="simPayBtn" style="margin-top:0" onclick="simulatePayment('${order.id}')">✓ Simulasi Bayar Berhasil</button>
+  </div>
+ </div>`;
+
+ const tick=()=>{
+  const el=document.getElementById("payCountdown");
+  if(!el){clearInterval(payTimer);return;}
+  const diff=Math.max(0,order.expiresAt-Date.now());
+  if(diff===0){
+   clearInterval(payTimer);
+   order.status="KADALUARSA";
+   save("zavawear_orders",orders);
+   el.textContent="00:00:00 (Kadaluarsa)";
+   const btn=document.getElementById("simPayBtn");
+   if(btn)btn.disabled=true;
+   return;
+  }
+  const h=String(Math.floor(diff/3600000)).padStart(2,"0");
+  const m=String(Math.floor((diff%3600000)/60000)).padStart(2,"0");
+  const s=String(Math.floor((diff%60000)/1000)).padStart(2,"0");
+  el.textContent=`${h}:${m}:${s}`;
+ };
+ tick();
+ payTimer=setInterval(tick,1000);
+}
+
+function simulatePayment(orderId){
+ const btn=document.getElementById("simPayBtn");
+ if(btn){btn.disabled=true;btn.textContent="Memverifikasi pembayaran...";}
+ setTimeout(()=>{
+  const order=orders.find(o=>o.id===orderId);
+  if(!order)return;
+  order.status="LUNAS";
+  order.paidAt=new Date().toISOString();
+  save("zavawear_orders",orders);
+  clearInterval(payTimer);
+  ck.step=5;
+  notify("Pembayaran berhasil dikonfirmasi!");
+  renderCheckout();
+ },1100);
+}
+
+function cancelOrder(orderId){
+ const order=orders.find(o=>o.id===orderId);
+ if(order&&order.status==="MENUNGGU PEMBAYARAN"){
+  order.status="DIBATALKAN";
+  save("zavawear_orders",orders);
+  clearInterval(payTimer);
+  notify("Pesanan dibatalkan.");
+  closeModal("checkout");
+ }
+}
+
+function renderReceiptStep(order,body){
+ const isPaid=["LUNAS","DIPROSES","DIKIRIM","SELESAI"].includes(order.status);
+ const isCod=order.payMethod==="cod";
+ const dateFmt=d=>new Date(d).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
+
+ body.innerHTML=`
+ <div class="receipt">
+  <div class="receipt-head">
+   <div class="check-icon">${isPaid||isCod?"✓":"!"}</div>
+   <div class="eyebrow">ZAVA WEAR · ${isPaid?"PEMBAYARAN BERHASIL":isCod?"PESANAN COD DITERIMA":"DETAIL PESANAN"}</div>
+   <h2 style="margin:6px 0;font-size:28px">Terima kasih, ${esc(order.shipping.name)}!</h2>
+   <div style="font-size:13px;color:#6d4657">No. Invoice: <strong>${esc(order.id)}</strong> · <span class="badge ${isPaid?'green':isCod?'amber':'red'}">${esc(order.status)}</span></div>
+  </div>
+  <div class="meta-grid">
+   <div><small style="color:#875f70">Waktu Transaksi</small><br><strong>${dateFmt(order.paidAt||order.createdAt)}</strong></div>
+   <div><small style="color:#875f70">Metode Pembayaran</small><br><strong>${esc(order.payDetail.label)}</strong></div>
+   <div><small style="color:#875f70">Pengiriman &amp; No. Resi</small><br><strong>${esc(order.shipping.courier)}</strong><br><small>Resi: ${esc(order.resi)} (${esc(order.shipping.eta)})</small></div>
+   <div><small style="color:#875f70">Alamat Tujuan</small><br><strong>${esc(order.shipping.name)} (${esc(order.shipping.phone)})</strong><br><small>${esc(order.shipping.address)}, ${esc(order.shipping.district)}, ${esc(order.shipping.city)}, ${esc(order.shipping.province)} ${esc(order.shipping.postal)}</small></div>
+  </div>
+  <h3 style="font-size:15px;margin:0 0 8px;font-family:Georgia,serif">Rincian Pembelian</h3>
+  ${order.items.map(x=>`<div class="sum-line"><span>${esc(x.name)} (${esc(x.size)}) × ${x.qty}</span><span>${money(x.price*x.qty)}</span></div>`).join("")}
+  <hr style="border:0;border-top:1px solid #f0d5e0;margin:10px 0">
+  <div class="sum-line"><span>Subtotal</span><span>${money(order.amounts.subtotal)}</span></div>
+  <div class="sum-line"><span>Ongkos Kirim</span><span>${order.amounts.shippingCost===0?"GRATIS":money(order.amounts.shippingCost)}</span></div>
+  <div class="sum-line"><span>Biaya Layanan</span><span>${money(order.amounts.serviceFee)}</span></div>
+  ${order.amounts.codFee?`<div class="sum-line"><span>Biaya COD</span><span>${money(order.amounts.codFee)}</span></div>`:""}
+  ${order.amounts.discount?`<div class="sum-line" style="color:#216e39"><span>Diskon (${esc(order.amounts.promoCode)})</span><span>−${money(order.amounts.discount)}</span></div>`:""}
+  <div class="sum-total"><span>Total ${isCod?'Dibayar ke Kurir':'Tagihan'}</span><span style="color:#c24776">${money(order.amounts.total)}</span></div>
+  ${order.shipping.note?`<p style="font-size:12px;color:#6d4657;margin-top:12px">Catatan: ${esc(order.shipping.note)}</p>`:""}
+
+  <div class="actions no-print" style="margin-top:20px">
+   <button class="btn-outline" onclick="window.print()">🖨 Cetak / PDF</button>
+   <button class="btn-soft" onclick="sendWhatsApp('${order.id}')">💬 Kirim ke WhatsApp (${esc(ownerCfg.wa)})</button>
+   <button class="btn" style="margin-top:0" onclick="closeModal('checkout')">Selesai</button>
+  </div>
+ </div>`;
+}
+
+function sendWhatsApp(orderId){
+ const o=orders.find(x=>x.id===orderId);
+ if(!o)return;
+ const lines=[
+  `Halo ZAVA WEAR, berikut detail pesanan saya:`,
+  `Invoice: ${o.id}`,
+  `Status: ${o.status}`,
+  `Metode Bayar: ${o.payDetail.label}`,
+  ``,
+  `*Item:*`,
+  ...o.items.map(i=>`- ${i.name} (${i.size}) x${i.qty} = ${money(i.price*i.qty)}`),
+  ``,
+  `Total: *${money(o.amounts.total)}*`,
+  `Kurir: ${o.shipping.courier}`,
+  `Penerima: ${o.shipping.name} (${o.shipping.phone})`,
+  `Alamat: ${o.shipping.address}, ${o.shipping.district}, ${o.shipping.city}, ${o.shipping.province} ${o.shipping.postal}`
+ ];
+ window.open(`https://wa.me/${toWaIntl(ownerCfg.wa)}?text=${encodeURIComponent(lines.join("\n"))}`,"_blank");
+}
+
+function copyText(txt,btn){
+ const done=()=>{const old=btn.textContent;btn.textContent="Tersalin ✓";setTimeout(()=>btn.textContent=old,1500);};
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+ }else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,cb){
+ const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+ try{document.execCommand("copy");cb();}catch{}
+ document.body.removeChild(ta);
+}
+
+/* ---------- Riwayat Pesanan Pembeli ---------- */
+function showOrders(){
+ const el=document.getElementById("ordersBody");
+ if(!orders.length){
+  el.innerHTML="<p>Belum ada pesanan. Yuk mulai belanja di ZAVA WEAR!</p>";
+ }else{
+  el.innerHTML=orders.map(o=>{
+   const badgeCls=["LUNAS","DIPROSES","DIKIRIM","SELESAI"].includes(o.status)?"green":o.status.includes("MENUNGGU")||o.status.includes("COD")?"amber":"red";
+   return `<div class="order-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+     <strong>${esc(o.id)}</strong>
+     <span class="badge ${badgeCls}">${esc(o.status)}</span>
+    </div>
+    <div style="font-size:12px;color:#875f70;margin:6px 0">${new Date(o.createdAt).toLocaleString("id-ID")} · ${esc(o.payDetail.label)}</div>
+    <div style="font-size:13px">${o.items.map(i=>`${esc(i.name)} (${esc(i.size)}) ×${i.qty}`).join(", ")}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+     <strong>Total: ${money(o.amounts.total)}</strong>
+     <button class="btn-soft btn-sm" onclick="openOrder('${o.id}')">${o.status==="MENUNGGU PEMBAYARAN"?"Lanjut Bayar":"Lihat Struk"}</button>
+    </div>
+   </div>`;
+  }).join("");
+ }
+ document.getElementById("orders").style.display="flex";
+}
+function openOrder(id){
+ const o=orders.find(x=>x.id===id);
+ if(!o)return;
+ closeModal("orders");
+ ck.activeOrderId=o.id;
+ ck.step=o.status==="MENUNGGU PEMBAYARAN"?4:5;
+ renderCheckout();
+ document.getElementById("checkout").style.display="flex";
+}
+
+/* ---------- Login & Dashboard Pemilik ---------- */
+function openAdminLogin(){
+ if(isOwner){openAdminPanel();return;}
+ adm.loginErr="";
+ renderAdminLogin();
+ document.getElementById("adminAuth").style.display="flex";
+}
+
+function renderAdminLogin(){
+ document.getElementById("adminAuthBody").innerHTML=`
+  <div class="eyebrow">AKSES PEMILIK ZAVA WEAR</div>
+  <h2 style="margin:6px 0 14px;font-size:28px">Login Pemilik</h2>
+  <p style="font-size:13px;color:#6d4657;margin-top:0">Masuk dengan email pemilik untuk mengelola produk, stok, dan pesanan masuk.</p>
+  <form onsubmit="event.preventDefault();submitOwnerLogin()">
+   <div class="field">
+    <label>Email Pemilik *</label>
+    <input type="email" id="admEmail" required placeholder="Masukkan email pemilik">
+   </div>
+   <div class="field">
+    <label>Password *</label>
+    <input type="password" id="admPass" required placeholder="Masukkan password">
+   </div>
+   ${adm.loginErr?`<span class="err" style="margin-bottom:10px">${esc(adm.loginErr)}</span>`:""}
+   <button class="btn" style="width:100%" type="submit">Masuk ke Dashboard</button>
+  </form>`;
+}
+
+function submitOwnerLogin(){
+ const email=(document.getElementById("admEmail").value||"").trim().toLowerCase();
+ const pass=document.getElementById("admPass").value||"";
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  adm.loginErr="Format email tidak valid.";renderAdminLogin();return;
+ }
+ if(email!==ownerCfg.email.toLowerCase()||pass!==ownerCfg.pass){
+  adm.loginErr="Email atau password salah.";renderAdminLogin();return;
+ }
+ isOwner=true;
+ save("zavawear_owner_logged",true);
+ closeModal("adminAuth");
+ renderOwnerChrome();
+ notify("Selamat datang kembali, Pemilik ZAVA WEAR!");
+ openAdminPanel();
+}
+
+function logoutOwner(){
+ isOwner=false;
+ save("zavawear_owner_logged",false);
+ closeModal("adminPanel");
+ renderOwnerChrome();
+ notify("Berhasil logout dari akun pemilik.");
+}
+
+function openAdminPanel(){
+ if(!isOwner){openAdminLogin();return;}
+ adm.editingId=null;
+ renderAdminPanel();
+ document.getElementById("adminPanel").style.display="flex";
+}
+
+function switchAdminTab(tab){
+ adm.tab=tab;adm.editingId=null;renderAdminPanel();
+}
+
+function startAddProduct(){
+ adm.editingId="new";
+ adm.form={
+  name:"",cat:"Knitwear",customCat:"",color:"",price:"",old:"",tag:"",
+  sizes:["S","M","L"],inStock:true,img:"",desc:""
+ };
+ renderAdminPanel();
+}
+
+function startEditProduct(id){
+ const p=items.find(x=>x.id===id);
+ if(!p)return;
+ adm.editingId=id;
+ adm.form={
+  name:p.name,cat:p.cat,customCat:"",color:p.color,
+  price:String(p.price),old:p.old?String(p.old):"",tag:p.tag||"",
+  sizes:[...p.sizes],inStock:p.inStock!==false,img:p.img,desc:p.desc||""
+ };
+ renderAdminPanel();
+}
+
+function toggleFormSize(sz,checked){
+ const s=new Set(adm.form.sizes);
+ if(checked)s.add(sz);else s.delete(sz);
+ adm.form.sizes=ALL_SIZES.filter(x=>s.has(x));
+}
+
+function handleImgUpload(input){
+ const file=input.files&&input.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const img=new Image();
+  img.onload=()=>{
+   const maxW=700;
+   const scale=img.width>maxW?maxW/img.width:1;
+   const canvas=document.createElement("canvas");
+   canvas.width=Math.round(img.width*scale);
+   canvas.height=Math.round(img.height*scale);
+   const ctx=canvas.getContext("2d");
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   adm.form.img=canvas.toDataURL("image/jpeg",0.76);
+   const urlInput=document.getElementById("pfImg");
+   const prev=document.getElementById("pfPreview");
+   if(urlInput)urlInput.value=adm.form.img;
+   if(prev){prev.src=adm.form.img;prev.style.display="block";}
+   notify("Foto berhasil diunggah & dikompres.");
+  };
+  img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+
+function saveProductForm(){
+ const f=adm.form;
+ f.name=(document.getElementById("pfName").value||"").trim();
+ const catSel=document.getElementById("pfCat").value;
+ const catCustom=(document.getElementById("pfCustomCat")?.value||"").trim();
+ f.cat=catSel==="__new__"?catCustom:catSel;
+ f.color=(document.getElementById("pfColor").value||"").trim();
+ f.price=Number(document.getElementById("pfPrice").value||0);
+ f.old=Number(document.getElementById("pfOld").value||0);
+ f.tag=(document.getElementById("pfTag").value||"").trim().toUpperCase();
+ f.inStock=document.getElementById("pfStock").value==="1";
+ f.img=(document.getElementById("pfImg").value||"").trim();
+ f.desc=(document.getElementById("pfDesc").value||"").trim();
+
+ if(!f.name||!f.cat||!f.color||f.price<=0){
+  notify("Lengkapi Nama, Kategori, Warna, dan Harga jual yang valid.");return;
+ }
+ if(!f.sizes.length){
+  notify("Pilih minimal satu ukuran produk.");return;
+ }
+ if(!f.img){
+  f.img="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=700&q=80";
+ }
+
+ const newObj={
+  id:adm.editingId==="new"?(Math.max(0,...items.map(x=>x.id))+1):adm.editingId,
+  name:f.name,cat:f.cat,color:f.color,price:f.price,
+  ...(f.old>f.price?{old:f.old}:{}),
+  ...(f.tag?{tag:f.tag}:{}),
+  sizes:f.sizes,inStock:f.inStock,img:f.img,desc:f.desc
+ };
+
+ const backup=[...items];
+ if(adm.editingId==="new"){items.unshift(newObj);}
+ else{
+  const idx=items.findIndex(x=>x.id===adm.editingId);
+  if(idx>-1)items[idx]=newObj;
+ }
+
+ if(!save("zavawear_items",items)){items=backup;return;}
+ adm.editingId=null;
+ renderFilters();render();renderAdminPanel();
+ notify("Produk berhasil disimpan!");
+}
+
+function deleteProduct(id){
+ const p=items.find(x=>x.id===id);
+ if(!p)return;
+ if(!confirm(`Hapus produk "${p.name}"?`))return;
+ items=items.filter(x=>x.id!==id);
+ save("zavawear_items",items);
+ renderFilters();render();renderAdminPanel();
+ notify("Produk dihapus.");
+}
+
+function toggleProductStock(id){
+ const p=items.find(x=>x.id===id);
+ if(!p)return;
+ p.inStock=p.inStock===false?true:false;
+ save("zavawear_items",items);
+ render();renderAdminPanel();
+}
+
+function updateOrderStatus(orderId,newStatus){
+ const o=orders.find(x=>x.id===orderId);
+ if(!o)return;
+ o.status=newStatus;
+ if(newStatus==="LUNAS"&&!o.paidAt)o.paidAt=new Date().toISOString();
+ save("zavawear_orders",orders);
+ notify(`Status ${orderId} diubah menjadi ${newStatus}`);
+ renderAdminPanel();
+}
+
+function updateOrderResi(orderId,resi){
+ const o=orders.find(x=>x.id===orderId);
+ if(!o)return;
+ o.resi=resi.trim();
+ save("zavawear_orders",orders);
+ notify("Nomor resi diperbarui.");
+}
+
+function saveOwnerSettings(){
+ const newEmail=(document.getElementById("setEmail").value||"").trim().toLowerCase();
+ const newWa=(document.getElementById("setWa").value||"").trim();
+ const newPass=document.getElementById("setPass").value||"";
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)){notify("Format email tidak valid.");return;}
+ if(!/^08\d{8,12}$/.test(newWa.replace(/\D/g,""))&&!/^628\d{8,12}$/.test(newWa.replace(/\D/g,""))){
+  notify("Nomor WhatsApp tidak valid.");return;
+ }
+ ownerCfg.email=newEmail;
+ ownerCfg.wa=newWa;
+ if(newPass.trim()){
+  if(newPass.trim().length<6){notify("Password baru minimal 6 karakter.");return;}
+  ownerCfg.pass=newPass.trim();
+ }
+ save("zavawear_owner_cfg",ownerCfg);
+ renderOwnerChrome();
+ notify("Pengaturan toko & akun berhasil disimpan!");
+ renderAdminPanel();
+}
+
+function renderAdminPanel(){
+ if(!isOwner)return;
+ const body=document.getElementById("adminPanelBody");
+ const paidRevenue=orders.filter(o=>["LUNAS","DIPROSES","DIKIRIM","SELESAI"].includes(o.status)).reduce((s,o)=>s+o.amounts.total,0);
+
+ const header=`
+ <div class="eyebrow">DASHBOARD PEMILIK ZAVA WEAR · ${esc(ownerCfg.email)}</div>
+ <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+  <h2 style="margin:6px 0 14px;font-size:28px">Kelola Toko</h2>
+  <button class="btn-outline btn-sm" onclick="logoutOwner()">Logout</button>
+ </div>
+ <div class="stat-grid">
+  <div class="stat-card"><small>Total Produk</small><strong>${items.length} item</strong></div>
+  <div class="stat-card"><small>Total Pesanan</small><strong>${orders.length} pesanan</strong></div>
+  <div class="stat-card"><small>Omzet Terkonfirmasi</small><strong>${money(paidRevenue)}</strong></div>
+ </div>
+ <div class="admin-tabs">
+  <button class="${adm.tab==='products'?'active':''}" onclick="switchAdminTab('products')">📦 Produk (${items.length})</button>
+  <button class="${adm.tab==='orders'?'active':''}" onclick="switchAdminTab('orders')">🧾 Pesanan (${orders.length})</button>
+  <button class="${adm.tab==='settings'?'active':''}" onclick="switchAdminTab('settings')">⚙ Akun &amp; WhatsApp</button>
+ </div>`;
+
+ let content="";
+ if(adm.tab==="products"){
+  if(adm.editingId!==null){
+   const f=adm.form;
+   const existingCats=[...new Set([...items.map(x=>x.cat),"Knitwear","Cardigan","Blouse","Dress","Bottoms","Outerwear"])];
+   content=`
+   <div class="box">
+    <h3>${adm.editingId==="new"?"Tambah Produk Baru":"Edit Produk"}</h3>
+    <div class="row-2">
+     <div class="field"><label>Nama Produk *</label><input id="pfName" value="${esc(f.name)}" placeholder="Contoh: Ribbons Knit Cardigan"></div>
+     <div class="field"><label>Warna *</label><input id="pfColor" value="${esc(f.color)}" placeholder="Contoh: Soft Pink"></div>
+    </div>
+    <div class="row-2">
+     <div class="field"><label>Kategori *</label>
+      <select id="pfCat" onchange="document.getElementById('customCatWrap').style.display=this.value==='__new__'?'block':'none'">
+       ${existingCats.map(c=>`<option value="${esc(c)}" ${f.cat===c?'selected':''}>${esc(c)}</option>`).join("")}
+       <option value="__new__">+ Kategori Baru...</option>
+      </select>
+     </div>
+     <div class="field" id="customCatWrap" style="display:none"><label>Nama Kategori Baru *</label><input id="pfCustomCat" placeholder="Misal: Cardigan Rajut"></div>
+     <div class="field"><label>Label / Tag (opsional)</label><input id="pfTag" value="${esc(f.tag)}" placeholder="NEW / BEST SELLER / SALE"></div>
+    </div>
+    <div class="row-2">
+     <div class="field"><label>Harga Jual (Rp) *</label><input type="number" id="pfPrice" value="${esc(f.price)}" placeholder="189000"></div>
+     <div class="field"><label>Harga Coret / Sebelum Diskon (opsional)</label><input type="number" id="pfOld" value="${esc(f.old)}" placeholder="229000"></div>
+    </div>
+    <div class="row-2">
+     <div class="field"><label>Status Stok</label>
+      <select id="pfStock">
+       <option value="1" ${f.inStock?'selected':''}>Tersedia (Ready Stock)</option>
+       <option value="0" ${!f.inStock?'selected':''}>Stok Habis</option>
+      </select>
+     </div>
+     <div class="field"><label>Ukuran Tersedia *</label>
+      <div class="size-checks">
+       ${ALL_SIZES.map(sz=>`<label><input type="checkbox" ${f.sizes.includes(sz)?'checked':''} onchange="toggleFormSize('${sz}',this.checked)"> ${sz}</label>`).join("")}
+      </div>
+     </div>
+    </div>
+    <div class="field">
+     <label>Foto Produk (Tempel URL gambar ATAU Upload dari HP/Laptop)</label>
+     <input id="pfImg" value="${esc(f.img)}" placeholder="https://..." oninput="const p=document.getElementById('pfPreview');if(this.value){p.src=this.value;p.style.display='block'}">
+     <input type="file" accept="image/*" style="margin-top:8px" onchange="handleImgUpload(this)">
+     <img id="pfPreview" class="img-preview" src="${esc(f.img)}" style="display:${f.img?'block':'none'}" alt="Preview">
+    </div>
+    <div class="field"><label>Deskripsi Produk</label><textarea id="pfDesc" rows="3" placeholder="Jelaskan bahan rajut, potongan, dan keunggulan produk...">${esc(f.desc)}</textarea></div>
+    <div class="actions">
+     <button class="btn-outline" onclick="adm.editingId=null;renderAdminPanel()">Batal</button>
+     <button class="btn" style="margin-top:0" onclick="saveProductForm()">Simpan Produk</button>
+    </div>
+   </div>`;
+  }else{
+   content=`
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+    <strong>Daftar Produk Katalog</strong>
+    <button class="btn" style="margin-top:0" onclick="startAddProduct()">+ Tambah Produk Baru</button>
+   </div>
+   ${items.map(p=>`
+   <div class="admin-prod-row">
+    <div class="admin-prod-left">
+     <img src="${esc(p.img)}" alt="${esc(p.name)}">
+     <div>
+      <strong>${esc(p.name)}</strong> ${p.tag?`<span class="badge">${esc(p.tag)}</span>`:""}
+      <div style="font-size:12px;color:#875f70;margin:3px 0">${esc(p.cat)} · ${esc(p.color)} · Ukuran: ${p.sizes.join(", ")}</div>
+      <div><strong style="color:#c24776">${money(p.price)}</strong> ${p.old?`<span class="old">${money(p.old)}</span>`:""} · <span class="badge ${p.inStock!==false?'green':'red'}">${p.inStock!==false?'Ready':'Habis'}</span></div>
+     </div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+     <button class="btn-outline btn-sm" onclick="toggleProductStock(${p.id})">${p.inStock!==false?'Set Habis':'Set Ready'}</button>
+     <button class="btn-soft btn-sm" onclick="startEditProduct(${p.id})">Edit</button>
+     <button class="btn-danger btn-sm" onclick="deleteProduct(${p.id})">Hapus</button>
+    </div>
+   </div>`).join("")||"<p>Belum ada produk. Klik Tambah Produk Baru.</p>"}`;
+  }
+ }else if(adm.tab==="orders"){
+  content=orders.length?orders.map(o=>`
+   <div class="order-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+     <strong>${esc(o.id)}</strong>
+     <small style="color:#875f70">${new Date(o.createdAt).toLocaleString("id-ID")}</small>
+    </div>
+    <div style="font-size:13px;margin:6px 0"><strong>${esc(o.shipping.name)}</strong> (${esc(o.shipping.phone)}) · ${esc(o.shipping.city)}</div>
+    <div style="font-size:12px;color:#6d4657">${o.items.map(i=>`${esc(i.name)} (${esc(i.size)}) ×${i.qty}`).join(", ")}</div>
+    <div style="margin:8px 0">Total: <strong style="color:#c24776">${money(o.amounts.total)}</strong> · ${esc(o.payDetail.label)}</div>
+    <div class="row-2" style="margin-top:8px">
+     <div class="field" style="margin:0"><label>Status Pesanan</label>
+      <select onchange="updateOrderStatus('${o.id}',this.value)">
+       ${["MENUNGGU PEMBAYARAN","LUNAS","DIPROSES (COD)","DIPROSES","DIKIRIM","SELESAI","DIBATALKAN"].map(st=>`<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join("")}
+      </select>
+     </div>
+     <div class="field" style="margin:0"><label>No. Resi Pengiriman</label>
+      <input value="${esc(o.resi)}" onchange="updateOrderResi('${o.id}',this.value)">
+     </div>
+    </div>
+   </div>`).join(""):"<p>Belum ada pesanan masuk.</p>";
+ }else if(adm.tab==="settings"){
+  content=`
+  <div class="box">
+   <h3>Pengaturan Akun Pemilik &amp; Kontak Toko</h3>
+   <div class="field"><label>Email Login Pemilik *</label><input type="email" id="setEmail" value="${esc(ownerCfg.email)}"></div>
+   <div class="field"><label>Nomor WhatsApp Toko *</label><input id="setWa" value="${esc(ownerCfg.wa)}" placeholder="08811770613"></div>
+   <div class="field"><label>Ganti Password Baru (kosongkan jika tidak ingin mengganti)</label><input type="password" id="setPass" placeholder="Minimal 6 karakter"></div>
+   <button class="btn" onclick="saveOwnerSettings()">Simpan Pengaturan</button>
+  </div>`;
+ }
+
+ body.innerHTML=header+content;
+}
+
+function closeModal(id){
+ if(id==="checkout")clearInterval(payTimer);
+ document.getElementById(id).style.display="none";
+}
+
+document.querySelectorAll(".overlay").forEach(el=>el.addEventListener("click",e=>{if(e.target===el)closeModal(el.id)}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){["detail","cart","checkout","orders","adminAuth","adminPanel"].forEach(closeModal)}});
+
+renderFilters();render();updateCounts();
+</script>
+</body>
+</html>
